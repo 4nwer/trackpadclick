@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5A8CFF"/>
+      <stop offset="1" stop-color="#2B3FD0"/>
+    </linearGradient>
+    <linearGradient id="pad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBFCFE"/>
+      <stop offset="1" stop-color="#D5DBE7"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5A8CFF" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#5A8CFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity="0.30"/>
+    </filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0B1460" flood-opacity="0.35"/>
+    </filter>
+    <clipPath id="padclip"><rect x="222" y="292" width="580" height="440" rx="64"/></clipPath>
+  </defs>
+
+  <!-- macOS icon body (824 px on the 1024 grid) -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)" filter="url(#shadow)"/>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="4"/>
+
+  <!-- trackpad -->
+  <g filter="url(#soft)">
+    <rect x="222" y="292" width="580" height="440" rx="64" fill="url(#pad)"/>
+  </g>
+  <rect x="222" y="292" width="580" height="440" rx="64" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+
+  <!-- click ripple / sound waves -->
+  <g clip-path="url(#padclip)" fill="none" stroke="#2F55E6" stroke-linecap="round">
+    <circle cx="470" cy="500" r="150" fill="url(#glow)" stroke="none"/>
+    <circle cx="470" cy="500" r="62"  stroke-width="22" stroke-opacity="0.95"/>
+    <circle cx="470" cy="500" r="130" stroke-width="18" stroke-opacity="0.55"/>
+    <circle cx="470" cy="500" r="200" stroke-width="14" stroke-opacity="0.25"/>
+  </g>
+
+  <!-- pointer, tip on the click point -->
+  <g transform="translate(470 500)">
+    <path d="M0 0 L0 250 L58 196 L98 286 L140 268 L100 180 L176 176 Z"
+          fill="#111318" stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" paint-order="stroke"
+          filter="url(#soft)"/>
+  </g>
+</svg>
